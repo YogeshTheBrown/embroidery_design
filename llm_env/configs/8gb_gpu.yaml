@@ -1,0 +1,42 @@
+# Embroidery ML Configuration - 8GB GPU Optimized
+# Use this config for testing on consumer GPUs (RTX 3070, RTX 4060, etc.)
+
+# Data
+data:
+  image_dir: "data/raw/png"
+  labels_dir: "data/processed/labels"
+  image_size: 384          # Reduced from 512 (saves ~40% VRAM)
+  batch_size: 2            # Small batch for 8GB
+  num_workers: 2
+  input_format: "png"
+
+# Model - Using smaller backbone
+model:
+  backbone: "convnext_tiny"  # ~28M params vs 89M for convnext_base
+  pretrained: true
+  feature_channels: 128      # Reduced from 256
+  num_stitch_types: 4
+  max_colors: 64
+  max_density: 10.0
+  enable_sequence_head: false  # Keep disabled - very memory hungry
+
+# Training
+training:
+  epochs: 10
+  backbone_lr: 1.0e-5
+  head_lr: 1.0e-4
+  weight_decay: 1.0e-4
+  max_lr: 1.0e-3
+  checkpoint_dir: "checkpoints"
+  device: "cuda"
+  # Gradient accumulation: effective batch = batch_size * accumulation_steps
+  accumulation_steps: 4      # Effective batch size = 2 * 4 = 8
+  use_amp: false              # Mixed precision (FP16) - halves memory
+
+# Loss Weights
+loss_weights:
+  stitch_type: 1.0
+  direction: 0.5
+  density: 0.1
+  color: 0.5
+  sequence: 0.1

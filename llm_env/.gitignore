@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+
+# Project Data (Large files)
+data/
+cleaned_embroidery_data/
+upload_data/
+checkpoints/
+wandb/
+training.log
+*.log
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Media and Design Files
+*.jpg
+*.jpeg
+*.png
+*.dst
+*.exp
+*.pes
